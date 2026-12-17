@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ouvrir le roadbook — RallyBook</title>
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  body { margin:0; min-height:100vh; display:flex; align-items:center; justify-content:center;
+         font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+         background:#0d0f12; color:#e8eaed; padding:24px; }
+  .card { max-width:420px; width:100%; text-align:center; }
+  .logo { width:76px; height:76px; border-radius:18px; background:#000; margin:0 auto 18px;
+          display:flex; align-items:center; justify-content:center; font-weight:800; font-size:30px; }
+  .logo .r{color:#fff} .logo .b{color:#e4002b}
+  h1 { font-size:22px; margin:0 0 6px; }
+  p { color:#9aa0a6; line-height:1.55; margin:8px 0 20px; }
+  .code { font-size:26px; font-weight:800; letter-spacing:3px; margin:10px 0 22px;
+          background:#16191e; border:1px solid #23272e; border-radius:12px; padding:14px; }
+  a.btn { display:block; text-decoration:none; padding:15px 18px; border-radius:12px;
+          font-weight:700; margin:10px 0; }
+  .primary { background:#e4002b; color:#fff; }
+  .store { background:#16191e; color:#e8eaed; border:1px solid #23272e; }
+  .hint { font-size:13px; color:#6b7177; margin-top:18px; }
+</style>
+</head>
+<body>
+  <div class="card">
+    <div class="logo"><span class="r">R</span><span class="b">B</span></div>
+    <h1>Ouvrir le roadbook</h1>
+    <p>Appuie sur « Ouvrir dans RallyBook ». Si l'app n'est pas installée, installe-la puis rescanne le QR.</p>
+    <div class="code" id="code">—</div>
+    <a class="btn primary" id="open" href="#">Ouvrir dans RallyBook</a>
+    <a class="btn store" id="ios" href="https://apps.apple.com/app/id6847735475">Télécharger sur l'App Store</a>
+    <a class="btn store" id="android" href="https://play.google.com/store/apps/details?id=com.rallyebook.field_flutter">Télécharger sur Google Play</a>
+    <div class="hint">RallyBook — roadbooks de rallye-raid</div>
+  </div>
+<script>
+  (function () {
+    var params = new URLSearchParams(window.location.search);
+    var code = (params.get('code') || '').trim();
+    var appLink = 'rallybook://redeem?code=' + encodeURIComponent(code);
+    document.getElementById('code').textContent = code || '—';
+    var open = document.getElementById('open');
+    open.setAttribute('href', appLink);
+    // Tentative d'ouverture automatique de l'app (certains navigateurs exigent
+    // un geste → le bouton reste disponible).
+    if (code) {
+      setTimeout(function () { window.location.href = appLink; }, 400);
+    }
+  })();
+</script>
+</body>
+</html>
